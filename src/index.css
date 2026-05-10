@@ -1,0 +1,45 @@
+@import "tailwindcss";
+
+@theme {
+  --color-brand-black: #000000;
+  --color-brand-dark: #121212;
+  --color-brand-gray-900: #1d1d1f;
+  --color-brand-gray-800: #424245;
+  --color-brand-gray-200: #f4f4f4; /* Samsung gray */
+  --color-brand-gray-100: #fbfbfb;
+  --color-brand-white: #ffffff;
+  --color-brand-blue: #1428a0; /* Samsung deep blue */
+  --color-brand-border: #e6e6e6;
+  
+  --font-sans: 'SamsungOne', 'Inter', system-ui, -apple-system, sans-serif;
+  --font-heading: 'SamsungOne', 'Inter', system-ui, -apple-system, sans-serif;
+}
+
+@layer base {
+  body {
+    @apply bg-brand-white text-brand-gray-900 font-sans antialiased overflow-x-hidden;
+    &::-webkit-scrollbar {
+      width: 8px;
+    }
+    &::-webkit-scrollbar-track {
+      @apply bg-brand-gray-200;
+    }
+    &::-webkit-scrollbar-thumb {
+      @apply bg-brand-gray-800 rounded-full;
+    }
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-heading tracking-tight text-brand-black;
+  }
+}
+
+@layer utilities {
+  .glass {
+    @apply bg-brand-white/90 backdrop-blur-md;
+  }
+  
+  .samsung-shadow {
+    box-shadow: 0 4px 16px rgba(0,0,0,0.04);
+  }
+}
